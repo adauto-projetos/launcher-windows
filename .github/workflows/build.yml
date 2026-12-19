@@ -17,6 +17,14 @@ jobs:
       - name: Extrair projeto
         run: unzip -o projeto.zip
 
+      # Guarda a chave de assinatura entre um build e outro (sem colocar no repositório),
+      # assim o celular aceita as próximas versões como atualização.
+      - name: Chave de assinatura
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: assinatura-launcher-windows
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
